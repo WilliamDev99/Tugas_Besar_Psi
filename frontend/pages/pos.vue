@@ -528,46 +528,14 @@ const printReceipt = () => {
   const printContent = document.getElementById('receipt-print')?.innerHTML;
   if (!printContent) return;
 
-  const iframe = document.createElement('iframe');
-  iframe.style.position = 'absolute';
-  iframe.style.width = '0';
-  iframe.style.height = '0';
-  iframe.style.border = 'none';
-  document.body.appendChild(iframe);
+  const tempDiv = document.createElement('div');
+  tempDiv.id = 'print-section';
+  tempDiv.innerHTML = printContent;
+  document.body.appendChild(tempDiv);
 
-  const doc = iframe.contentWindow?.document;
-  if (doc) {
-    doc.open();
-    doc.write(`
-      <html>
-        <head>
-          <title>Cetak Struk</title>
-          <style>
-            body { font-family: monospace; font-size: 10px; margin: 0; padding: 10px; width: 58mm; }
-            .text-center { text-align: center; }
-            .flex { display: flex; }
-            .justify-between { justify-content: space-between; }
-            .border-b { border-bottom: 1px dashed #000; }
-            .pb-2 { padding-bottom: 5px; }
-            .pt-4 { padding-top: 10px; }
-            .border-t { border-top: 1px dashed #000; }
-          </style>
-        </head>
-        <body>
-          ${printContent}
-        </body>
-      </html>
-    `);
-    doc.close();
+  window.print();
 
-    setTimeout(() => {
-      iframe.contentWindow?.focus();
-      iframe.contentWindow?.print();
-      setTimeout(() => {
-        document.body.removeChild(iframe);
-      }, 1000);
-    }, 250);
-  }
+  document.body.removeChild(tempDiv);
 };
 
 const closeReceipt = () => {
@@ -614,3 +582,38 @@ onMounted(() => {
   fetchCustomers();
 });
 </script>
+
+<style>
+@media print {
+  /* Hide everything on the page */
+  body > *:not(#print-section) {
+    display: none !important;
+  }
+  
+  /* Make only the print section visible and layout correctly */
+  #print-section {
+    display: block !important;
+    width: 58mm;
+    font-family: monospace;
+    font-size: 10px;
+    margin: 0;
+    padding: 10px;
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Reset layout constraints in print preview */
+  #print-section * {
+    background: transparent !important;
+    color: black !important;
+  }
+
+  .text-center { text-align: center; }
+  .flex { display: flex; }
+  .justify-between { justify-content: space-between; }
+  .border-b { border-bottom: 1px dashed #000; }
+  .pb-2 { padding-bottom: 5px; }
+  .pt-4 { padding-top: 10px; }
+  .border-t { border-top: 1px dashed #000; }
+}
+</style>
