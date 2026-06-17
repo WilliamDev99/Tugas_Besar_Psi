@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#FDFBF7] text-slate-900 font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight font-extrabold text-slate-800;
+  }
+}
+
+/* Custom Scrollbars - Refined */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200/80 rounded-full hover:bg-slate-300 transition-colors;
+}
+
+/* Glassmorphism card utility */
+.glass-card {
+  @apply bg-white/60 backdrop-blur-3xl border border-white/40 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.05)];
+}
+
+/* Nested Double Bezel Enclosure - Soft Structuralism */
+.bezel-outer {
+  @apply bg-slate-50/50 border border-slate-200/40 p-1.5 rounded-[2.5rem] shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),0_4px_24px_-8px_rgba(0,0,0,0.03)];
+}
+.bezel-inner {
+  @apply bg-white border border-slate-100 rounded-[calc(2.5rem-0.375rem)] p-8 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_2px_12px_-4px_rgba(0,0,0,0.02)];
+}
+
+/* Premium Button styles - Pill shapes, cubic-bezier */
+.btn-primary {
+  @apply px-8 py-3.5 rounded-full font-display font-bold text-[13px] text-white bg-emerald-500 hover:bg-emerald-600 active:scale-[0.97] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] flex items-center justify-center gap-2;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.2), 0 8px 24px -8px rgba(16, 185, 129, 0.4);
+}
+
+.btn-secondary {
+  @apply px-8 py-3.5 rounded-full font-display font-bold text-[13px] text-slate-700 bg-white border border-slate-200/80 hover:bg-slate-50 hover:border-slate-300 active:scale-[0.97] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] flex items-center justify-center gap-2;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.8), 0 2px 8px -4px rgba(0,0,0,0.04);
+}
+
+.btn-danger {
+  @apply px-8 py-3.5 rounded-full font-display font-bold text-[13px] text-white bg-rose-500 hover:bg-rose-600 active:scale-[0.97] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] flex items-center justify-center gap-2;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.2), 0 8px 24px -8px rgba(244, 63, 94, 0.4);
+}
+
+/* Input design - Hairline borders, thick padding */
+.input-premium {
+  @apply w-full px-5 py-4 bg-white border border-slate-200/80 rounded-[1.25rem] focus:bg-white focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500/50 outline-none transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] text-sm shadow-[inset_0_2px_4px_rgba(0,0,0,0.01)];
+}
+
+/* POS specific styles */
+.pos-grid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  height: calc(100vh - 64px);
+}
+@media (max-width: 1024px) {
+  .pos-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+}
