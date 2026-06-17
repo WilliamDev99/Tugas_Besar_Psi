@@ -528,11 +528,17 @@ const printReceipt = () => {
   const printContent = document.getElementById('receipt-print')?.innerHTML;
   if (!printContent) return;
 
-  const originalContent = document.body.innerHTML;
-  const printWindow = window.open('', '_blank', 'width=300,height=600');
-  
-  if (printWindow) {
-    printWindow.document.write(`
+  const iframe = document.createElement('iframe');
+  iframe.style.position = 'absolute';
+  iframe.style.width = '0';
+  iframe.style.height = '0';
+  iframe.style.border = 'none';
+  document.body.appendChild(iframe);
+
+  const doc = iframe.contentWindow?.document;
+  if (doc) {
+    doc.open();
+    doc.write(`
       <html>
         <head>
           <title>Cetak Struk</title>
@@ -547,12 +553,20 @@ const printReceipt = () => {
             .border-t { border-top: 1px dashed #000; }
           </style>
         </head>
-        <body onload="window.print(); window.close();">
+        <body>
           ${printContent}
         </body>
       </html>
     `);
-    printWindow.document.close();
+    doc.close();
+
+    setTimeout(() => {
+      iframe.contentWindow?.focus();
+      iframe.contentWindow?.print();
+      setTimeout(() => {
+        document.body.removeChild(iframe);
+      }, 1000);
+    }, 250);
   }
 };
 
